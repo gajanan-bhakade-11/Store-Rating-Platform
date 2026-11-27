@@ -53,10 +53,13 @@ A role-based store rating application built for the FullStack Intern Coding Chal
 
 ## Render deployment
 
-- Backend service (root directory `backend`): build with `npm ci` and start with `npm start`. Set `DATABASE_URL`, `JWT_SECRET`, and `CLIENT_ORIGIN` to your frontend origin (for example, `https://store-rating-platform-frontend-815w.onrender.com`). `npm start` creates any missing database tables and adds a demo store only if the database has no stores.
+- Backend service (root directory `backend`): build with `npm ci` and start with `npm start`. Set `DATABASE_URL`, `JWT_SECRET`, and `CLIENT_ORIGIN` to your frontend origin (for example, `https://store-rating-platform-frontend-815w.onrender.com`). To bootstrap the first administrator, also set `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` in Render; the password must be 8–16 characters with an uppercase letter and special character. If the email already belongs to your account, the password must match that account and it will be promoted; otherwise a new administrator is created. Startup does not change an existing administrator's password. Remove the initial-admin variables after the first successful creation. Startup also creates missing tables and adds a demo store only when the database has no stores.
 - Frontend static site (root directory `frontend`): build with `npm ci && npm run build`, publish `dist`, and set `VITE_API_URL` to the backend API URL ending in `/api` (for example, `https://store-rating-platform-backend-xov9.onrender.com/api`).
 
-## Seeded accounts
+## Local development seed accounts
+
+These are created by `npm run seed` for local development. Do not run that command in production; it uses published default passwords.
+
 The seed script creates:
 - Admin: `admin@example.com` / `Admin@123`
 - Store owner: `owner@example.com` / `Owner@123`
