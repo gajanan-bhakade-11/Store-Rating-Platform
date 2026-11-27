@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "nodemon src/server.js",
-    "start": "npm run db:setup && node src/server.js",
+    "start": "npm run db:setup && npm run db:seed-demo-store && node src/server.js",
     "db:setup": "node src/db/setup.js",
+    "db:seed-demo-store": "node src/db/seed-demo-store.js",
     "seed": "node src/db/seed.js"
   },
   "dependencies": {

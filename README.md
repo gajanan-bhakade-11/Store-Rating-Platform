@@ -53,7 +53,7 @@ A role-based store rating application built for the FullStack Intern Coding Chal
 
 ## Render deployment
 
-- Backend service (root directory `backend`): build with `npm ci` and start with `npm start`. Set `DATABASE_URL`, `JWT_SECRET`, and `CLIENT_ORIGIN` to your frontend origin (for example, `https://store-rating-platform-frontend-815w.onrender.com`). `npm start` creates any missing database tables before starting the API.
+- Backend service (root directory `backend`): build with `npm ci` and start with `npm start`. Set `DATABASE_URL`, `JWT_SECRET`, and `CLIENT_ORIGIN` to your frontend origin (for example, `https://store-rating-platform-frontend-815w.onrender.com`). `npm start` creates any missing database tables and adds a demo store only if the database has no stores.
 - Frontend static site (root directory `frontend`): build with `npm ci && npm run build`, publish `dist`, and set `VITE_API_URL` to the backend API URL ending in `/api` (for example, `https://store-rating-platform-backend-xov9.onrender.com/api`).
 
 ## Seeded accounts
