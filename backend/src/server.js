@@ -7,7 +7,13 @@ const { authenticate, allowRoles } = require('./middleware/auth');
 
 const app = express();
 app.use(helmet());
-app.use(cors({origin:process.env.CLIENT_ORIGIN || 'http://localhost:5173'}));
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:5175',
+  'https://store-rating-platform-frontend-815w.onrender.com',
+  ...(process.env.CLIENT_ORIGIN || '').split(',').map(origin => origin.trim()).filter(Boolean)
+];
+app.use(cors({origin:[...new Set(allowedOrigins)]}));
 app.use(express.json({limit:'1mb'}));
 
 app.get('/api/health', async (req,res) => {
